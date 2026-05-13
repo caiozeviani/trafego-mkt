@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caio Zeviani | Tráfego & Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3dabef;
+    --blue-dark: #1a8fd4;
+    --blue-glow: rgba(61,171,239,0.18);
+    --blue-light: rgba(61,171,239,0.08);
+    --dark: #080c10;
+    --dark2: #0d1520;
+    --dark3: #111d2b;
+    --text: #e8f4fd;
+    --text-muted: #7ca0be;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(8,12,16,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(61,171,239,0.08);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo span { color: var(--blue); }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px var(--blue);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 6px var(--blue); transform: scale(1); }
+    50% { box-shadow: 0 0 18px var(--blue); transform: scale(1.2); }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--blue); }
+
+  .btn-nav {
+    background: var(--blue);
+    color: var(--dark) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    transition: background 0.25s, box-shadow 0.25s !important;
+  }
+
+  .btn-nav:hover {
+    background: var(--blue-dark) !important;
+    box-shadow: 0 0 20px rgba(61,171,239,0.4) !important;
+    color: var(--white) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 8rem 5vw 5rem;
+    overflow: hidden;
+  }
+
+  /* Radial glow background */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 55%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(61,171,239,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Grid lines */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(61,171,239,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,171,239,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--blue-light);
+    border: 1px solid rgba(61,171,239,0.25);
+    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+    color: var(--white);
+  }
+
+  .hero h1 .highlight {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 3px;
+    background: var(--blue);
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--blue);
+    color: var(--dark);
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    transition: all 0.3s;
+    box-shadow: 0 4px 30px rgba(61,171,239,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    box-shadow: 0 6px 40px rgba(61,171,239,0.45);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(61,171,239,0.35);
+    color: var(--blue);
+    font-weight: 500;
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--blue-light);
+    border-color: var(--blue);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(61,171,239,0.1);
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .stat h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Floating card */
+  .hero-visual {
+    position: absolute;
+    right: 6vw;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    animation: floatCard 0.9s 0.2s ease both, float 4s 1.5s ease-in-out infinite;
+    display: none;
+  }
+
+  @media(min-width:1000px) { .hero-visual { display: block; } }
+
+  @keyframes floatCard {
+    from { opacity: 0; transform: translateY(calc(-50% + 30px)); }
+    to   { opacity: 1; transform: translateY(-50%); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(-50%) translateY(0); }
+    50%      { transform: translateY(-50%) translateY(-12px); }
+  }
+
+  .metric-card {
+    background: var(--dark2);
+    border: 1px solid rgba(61,171,239,0.15);
+    border-radius: 16px;
+    padding: 1.6rem 2rem;
+    width: 280px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(61,171,239,0.05);
+    margin-bottom: 1rem;
+  }
+
+  .metric-card:last-child { margin-bottom: 0; }
+
+  .metric-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .metric-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .metric-value span { color: var(--blue); }
+
+  .metric-bar {
+    height: 4px;
+    background: rgba(61,171,239,0.12);
+    border-radius: 4px;
+    margin-top: 0.8rem;
+    overflow: hidden;
+  }
+
+  .metric-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 4px;
+    animation: barGrow 1.5s 1s ease both;
+  }
+
+  @keyframes barGrow {
+    from { width: 0; }
+    to   { width: var(--w, 75%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 5vw; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    max-width: 500px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--dark2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .service-card {
+    background: var(--dark3);
+    border: 1px solid rgba(61,171,239,0.1);
+    border-radius: 14px;
+    padding: 2.2rem;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover {
+    border-color: rgba(61,171,239,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px var(--blue-glow);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--blue-light);
+    border: 1px solid rgba(61,171,239,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    font-size: 1.4rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+  }
+
+  .service-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ── PROCESS ── */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .step {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: rgba(61,171,239,0.08);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
+  }
+
+  .step h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 3px; height: 50px;
+    background: linear-gradient(var(--blue), transparent);
+    border-radius: 3px;
+  }
+
+  /* ── RESULTS ── */
+  .results { background: var(--dark2); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .result-card {
+    background: var(--dark3);
+    border: 1px solid rgba(61,171,239,0.1);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .result-card .number {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* ── PLATFORMS ── */
+  .platforms-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .platform-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--dark2);
+    border: 1px solid rgba(61,171,239,0.12);
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.25s;
+  }
+
+  .platform-pill:hover {
+    border-color: rgba(61,171,239,0.4);
+    color: var(--blue);
+    background: var(--blue-light);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .testimonial {
+    background: var(--dark2);
+    border: 1px solid rgba(61,171,239,0.1);
+    border-radius: 14px;
+    padding: 2rem;
+  }
+
+  .stars {
+    color: var(--blue);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial blockquote {
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+    border: none;
+    padding: 0;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--dark);
+  }
+
+  .author-info strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .author-info span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--dark2) 0%, #091622 100%);
+    border-top: 1px solid rgba(61,171,239,0.1);
+    border-bottom: 1px solid rgba(61,171,239,0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(circle, rgba(61,171,239,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section .section-title { margin-bottom: 1rem; }
+  .cta-section .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 5vw;
+    border-top: 1px solid rgba(61,171,239,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap 1rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--blue); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(61,171,239,0.3); border-radius: 3px; }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    Caio Zeviani <span>&nbsp;Tráfego</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Como funciona</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato" class="btn-nav">Falar com Especialista</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      ⚡ Tráfego Pago & Marketing Digital
+    </div>
+    <h1>
+      Anúncios que<br>
+      <span class="highlight">convertem de verdade</span><br>
+      para o seu negócio
+    </h1>
+    <p>Estratégias de tráfego pago e consultoria de marketing para empresas que querem crescer com inteligência, dados e resultados mensuráveis.</p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn-primary">
+        Quero meu diagnóstico gratuito →
+      </a>
+      <a href="#servicos" class="btn-secondary">
+        Ver serviços
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <h3>+150</h3>
+        <p>Clientes atendidos</p>
+      </div>
+      <div class="stat">
+        <h3>4.8×</h3>
+        <p>ROI médio</p>
+      </div>
+      <div class="stat">
+        <h3>R$12M+</h3>
+        <p>Em vendas geradas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating metrics -->
+  <div class="hero-visual">
+    <div class="metric-card">
+      <div class="metric-label">ROAS da Campanha</div>
+      <div class="metric-value"><span>5.2×</span> retorno</div>
+      <div class="metric-bar"><div class="metric-bar-fill" style="--w:82%"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Custo por Lead</div>
+      <div class="metric-value">R$ <span>8,40</span></div>
+      <div class="metric-bar"><div class="metric-bar-fill" style="--w:63%"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Conversões este mês</div>
+      <div class="metric-value"><span>+347</span> leads</div>
+      <div class="metric-bar"><div class="metric-bar-fill" style="--w:90%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="section-tag">Serviços</div>
+  <h2 class="section-title">Tudo que você precisa para crescer online</h2>
+  <p class="section-sub">Do anúncio ao relatório, cuidamos de cada etapa da sua estratégia de marketing digital.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>Tráfego Pago</h3>
+      <p>Gestão completa de campanhas no Google Ads, Meta Ads (Facebook/Instagram), TikTok Ads e mais. Cada real investido é acompanhado e otimizado.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Consultoria de Marketing</h3>
+      <p>Diagnóstico do seu negócio, definição de personas, posicionamento de marca e plano estratégico personalizado para escalar suas vendas.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔁</div>
+      <h3>Funis de Conversão</h3>
+      <p>Criação de funis de vendas completos, landing pages otimizadas e automações que transformam visitantes em clientes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <h3>Análise e Relatórios</h3>
+      <p>Dashboards em tempo real com os KPIs que importam. Relatórios claros e reuniões periódicas para alinhar estratégia.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛍️</div>
+      <h3>E-commerce & Loja</h3>
+      <p>Campanhas de conversão para lojas virtuais, estratégia de retargeting e remarketing para recuperar clientes perdidos.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>Social Media Ads</h3>
+      <p>Criação de criativos, copy persuasiva e gestão de anúncios nas redes sociais para gerar engajamento e vendas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMAS -->
+<section style="padding:4rem 5vw; text-align:center;">
+  <div class="section-tag" style="justify-content:center;">Plataformas</div>
+  <h2 class="section-title">Onde seus anúncios vão aparecer</h2>
+  <div class="platforms-strip">
+    <div class="platform-pill">🔵 Google Ads</div>
+    <div class="platform-pill">📘 Meta Ads</div>
+    <div class="platform-pill">🎵 TikTok Ads</div>
+    <div class="platform-pill">🖇️ LinkedIn Ads</div>
+    <div class="platform-pill">📸 Instagram Ads</div>
+    <div class="platform-pill">▶️ YouTube Ads</div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="services" id="processo">
+  <div class="section-tag">Como Funciona</div>
+  <h2 class="section-title">Do zero aos resultados em 4 passos</h2>
+  <p class="section-sub">Processo claro e transparente para você saber exatamente o que acontece com sua verba.</p>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Diagnóstico Gratuito</h4>
+      <p>Analisamos o seu negócio, concorrência e mercado. Identificamos as maiores oportunidades de crescimento.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Estratégia Personalizada</h4>
+      <p>Montamos um plano de ação completo com metas, canais, investimento e cronograma de execução.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Execução e Otimização</h4>
+      <p>Lançamos as campanhas e otimizamos diariamente com base em dados reais de performance.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Escala com Resultados</h4>
+      <p>Com os dados em mãos, escalamos o que funciona e eliminamos o que não traz retorno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results" id="resultados">
+  <div class="section-tag">Resultados</div>
+  <h2 class="section-title">Números que falam por si</h2>
+  <p class="section-sub">Resultados reais conquistados com estratégia, dados e dedicação.</p>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="number">+150</div>
+      <p>Empresas atendidas em todo o Brasil</p>
+    </div>
+    <div class="result-card">
+      <div class="number">R$12M+</div>
+      <p>Em vendas geradas para nossos clientes</p>
+    </div>
+    <div class="result-card">
+      <div class="number">4.8×</div>
+      <p>ROI médio nas campanhas gerenciadas</p>
+    </div>
+    <div class="result-card">
+      <div class="number">–62%</div>
+      <p>Redução média no custo por lead</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-tag">Depoimentos</div>
+  <h2 class="section-title">O que nossos clientes dizem</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Em 60 dias o Caio triplicou nossas vendas online. O acompanhamento é diferenciado — relatório semanal, reunião mensal e sempre disponível no WhatsApp."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">RM</div>
+        <div class="author-info">
+          <strong>Rafael Moura</strong>
+          <span>Diretor, Loja ModaFit</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Tentei por anos fazer anúncios sozinha e nunca funcionou. Com a consultoria do Caio entendi o que estava errado e em 30 dias já tinha retorno positivo."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">AC</div>
+        <div class="author-info">
+          <strong>Ana Clara</strong>
+          <span>Fundadora, Estúdio Bloom</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Profissionalismo e entrega acima das expectativas. Nossa clínica saiu do zero no digital para mais de 200 agendamentos mensais via anúncios."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">DP</div>
+        <div class="author-info">
+          <strong>Dr. Diego Prado</strong>
+          <span>Sócio, Clínica VidaSaúde</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <div class="section-tag" style="justify-content:center;">Vamos Conversar?</div>
+  <h2 class="section-title">Pronto para escalar seu negócio?</h2>
+  <p class="section-sub">Agende um diagnóstico gratuito e descubra como o tráfego pago pode transformar seus resultados ainda neste mês.</p>
+  <a href="https://wa.me/5500000000000?text=Oi%20Caio%2C%20quero%20fazer%20meu%20diagn%C3%B3stico%20gratuito!" class="btn-primary" style="font-size:1.05rem; padding:1rem 2.2rem;">
+    💬 Falar no WhatsApp agora
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="text-decoration:none;">
+    <span class="logo-dot"></span>
+    Caio Zeviani <span style="color:var(--blue)">&nbsp;Tráfego & Marketing</span>
+  </div>
+  <p class="footer-copy">© 2025 Caio Zeviani Tráfego & Marketing. Todos os direitos reservados.</p>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">WhatsApp</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
